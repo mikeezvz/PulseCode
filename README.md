@@ -1,50 +1,40 @@
-# Welcome to your Expo app 👋
+# PulseCode AI — README & Pitch
+![PulseCode AI Pitch](./assets/images/Pitch_Card_PulseCodeAI.png)
+## Die App-Idee
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+PulseCode AI ist ein innovatives, diskretes Kommunikationswerkzeug, das haptische Hardware-Sensoren nutzt, um lautlose Gesten in Text zu übersetzen. Durch leichtes „Lupfen“ oder Antippen des Smartphones in der Hosentasche erfasst das Gerät Morse-Signale. Die App konvertiert diesen Input in Echtzeit in deutschen Text und leitet ihn optional an eine integrierte KI-Schnittstelle weiter. Die Antwort der KI wird anschließend lautlos per Vibrations-Rhythmus (Haptic Feedback) an den Nutzer zurückgegeben. Entwickelt als spannendes Freizeit- und Unterrichtsprojekt, bietet die Technologie zudem spannende Ansätze für Barrierefreiheit (Accessibility) und lautlose Notfallmechaniken
 
-## Get started
+## Zielgruppe
 
-1. Install dependencies
+- **Primär:** Technologieaffine Schüler und Studierende, die nach unauffälligen, innovativen Hilfsmitteln in Stress- und Prüfungssituationen suchen.
+- **Sekundär:** Personen in Notfallszenarien (z. B. im Outdoor-Bereich oder in Gefahrensituationen), die ohne Sichtkontakt oder Lautstärke sicher und versteckt kommunizieren müssen.
 
-   ```bash
-   npm install
-   ```
+## Die wichtigsten Funktionen (MVP)
 
-2. Start the app
+- **Sensor-gesteuerter Input:** Präzise Erkennung von Morse-Signalen über das Accelerometer (Beschleunigungssensor) und Bildschirm-Taps.
+- **KI-Schnittstellen-Anbindung:** Automatische Übermittlung des übersetzten Textes als Prompt an ein Large Language Model (z. B. OpenAI API) und Empfang der Antwort.
+- **Stealth- & Haptic-Output:** Ein optionaler Modus, bei dem der Bildschirm komplett schwarz bleibt und die KI-Antworten als Morse-Vibrationen an den Nutzer übermittelt werden.
 
-   ```bash
-   npx expo start
-   ```
+## Projektdokumentation
 
-In the output, you'll find options to open the app in a
+Das vollständige, zweiseitige Go-to-Market-Konzept inklusive detaillierter Vertriebs- und Preisstrategie findest du hier:
+**[Go-to-Market Konzept (PDF)](./docs/Go_to_Market_PulseCodeAI.pdf)**
+Die technische Grundstruktur der App ist hier festgelegt:
+**[Architektur (PDF)](./docs/architecture.md)**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Geplanter Tech-Stack
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Frontend & App-Logik
 
-## Get a fresh project
+- **Framework:** **React Native** oder **Flutter** (ermöglicht eine schnelle, plattformübergreifende Entwicklung für iOS und Android sowie den direkten Zugriff auf die nativen Hardware-Sensoren).
+- **UI-Design:** **Figma** (für das Prototyping und den Komponenten-Export).
 
-When you're ready, run:
+### Hardware- & System-APIs
 
-```bash
-npm run reset-project
-```
+- **Sensorik:** Nativen-Zugriff auf das **Accelerometer / Gyroskop** (`DeviceMotionEvent` API) zur Messung der "Lupf-Bewegungen".
+- **Haptik:** **Vibration API** des jeweiligen Betriebssystems zur rhythmischen Ausgabe des Morsecodes.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Backend & KI
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **KI-Integration:** **AI API Calls** über einen schlanken HTTP-Client für schnelle, kostengünstige und präzise Antworten in Textform.
+- **Lokaler Speicher:** **AsyncStorage** (React Native) / **Hive** (Flutter) zur sicheren Speicherung von API-Keys, Sensor-Schwellenwerten und dem Chat-Verlauf.
